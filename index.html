@@ -3,14 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vini | Full-Stack Developer</title>
-    <meta name="description" content="Vini, a full-stack developer building fast, modern websites and web applications for businesses. React, TypeScript and Node.js." />
+    <title>Vini | AI Engineer & Web Developer</title>
+    <meta name="description" content="Vini, an AI engineer building websites for businesses and short videos made with AI. Open to work." />
     <meta name="theme-color" content="#0d0d0d" />
     <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Vini | Full-Stack Developer" />
-    <meta property="og:description" content="Full-stack developer building fast, modern websites for businesses. Plan. Build. Deliver. Improve." />
+    <meta property="og:title" content="Vini | AI Engineer & Web Developer" />
+    <meta property="og:description" content="AI engineer building websites for businesses and short videos made with AI. Open to work." />
+    <meta property="og:url" content="https://vini-page-three.vercel.app/" />
+    <meta property="og:image" content="https://vini-page-three.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://vini-page-three.vercel.app/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/vini.webp" as="image" />
     <!-- CSS no head: a página já chega estilizada, sem piscar sem estilo enquanto o JS carrega. -->
@@ -29,9 +34,10 @@
     <header class="topbar">
       <a href="#home" class="logo" aria-label="Vini"><span>VS</span></a>
       <div class="topbar__right">
-        <nav class="nav" aria-label="Main">
+        <nav class="nav" id="nav" aria-label="Main">
           <a href="#about" data-nav="about" data-i18n="nav.about">About</a>
           <a href="#work" data-nav="work" data-i18n="nav.work">Work</a>
+          <a href="#videos" data-nav="videos" data-i18n="nav.videos">Videos</a>
           <a href="#services" data-nav="services" data-i18n="nav.services">Services</a>
           <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
         </nav>
@@ -40,6 +46,7 @@
           <span aria-hidden="true">/</span>
           <button type="button" data-lang="pt">PT</button>
         </div>
+        <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav" data-i18n-label="nav.menu" aria-label="Menu"><span data-icon="menu"></span><span data-icon="x"></span></button>
       </div>
     </header>
 
@@ -62,15 +69,17 @@
         </div>
         <div class="reveal hero__reveal">
           <h1 class="hero__title reveal__front">
-            <span class="line"><span data-i18n="hero.l1">Software</span></span>
-            <span class="line"><span data-i18n="hero.l2">Developer</span></span>
-            <span class="line line--accent"><span data-i18n="hero.l3">In</span></span>
-            <span class="line"><span data-i18n="hero.l4">Progress</span></span>
+            <span class="line line--accent"><span data-i18n="hero.l1">AI</span></span>
+            <span class="line"><span data-i18n="hero.l2">Engineer</span></span>
           </h1>
         </div>
         <div class="hero__meta">
           <a href="#contact" class="status-pill mono" data-service="job"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.open">Open to opportunities</span></a>
-          <p class="mono hero__since" data-i18n="hero.since">Writing code since 2024</p>
+          <p class="hero__sub" data-i18n="hero.sub">I build websites for businesses and make short videos with AI.</p>
+          <div class="hero__buttons">
+            <a href="#contact" class="button" data-service="job"><span data-i18n="hero.hire">Hire me</span></a>
+            <a href="#work" class="button button--ghost"><span data-i18n="hero.work">See my work</span></a>
+          </div>
         </div>
       </section>
 
@@ -86,12 +95,12 @@
       <section class="section do">
         <p class="label mono" data-i18n="do.label">What I do</p>
         <ul class="do__list">
+          <li class="do__item"><span class="do__icon" data-icon="globe"></span><h3 data-i18n="do.sites"></h3><p data-i18n="do.sites.d"></p></li>
+          <li class="do__item"><span class="do__icon" data-icon="sparkles"></span><h3 data-i18n="do.ai"></h3><p data-i18n="do.ai.d"></p></li>
+          <li class="do__item"><span class="do__icon" data-icon="play"></span><h3 data-i18n="do.video"></h3><p data-i18n="do.video.d"></p></li>
           <li class="do__item"><span class="do__icon" data-icon="layout-template"></span><h3 data-i18n="do.frontend"></h3><p data-i18n="do.frontend.d"></p></li>
           <li class="do__item"><span class="do__icon" data-icon="server"></span><h3 data-i18n="do.backend"></h3><p data-i18n="do.backend.d"></p></li>
-          <li class="do__item"><span class="do__icon" data-icon="plug"></span><h3 data-i18n="do.apis"></h3><p data-i18n="do.apis.d"></p></li>
           <li class="do__item"><span class="do__icon" data-icon="database"></span><h3 data-i18n="do.db"></h3><p data-i18n="do.db.d"></p></li>
-          <li class="do__item"><span class="do__icon" data-icon="wrench"></span><h3 data-i18n="do.apps"></h3><p data-i18n="do.apps.d"></p></li>
-          <li class="do__item"><span class="do__icon" data-icon="sparkles"></span><h3 data-i18n="do.ai"></h3><p data-i18n="do.ai.d"></p></li>
         </ul>
 
         <p class="label mono stack__label" data-i18n="stack.label">Tech stack</p>
@@ -116,49 +125,74 @@
         <p class="label mono" data-i18n="work.label">Selected work</p>
         <h2 class="section__title" data-i18n="work.title"></h2>
         <div class="work__grid">
-          <!-- Sites reais: o cartão inteiro abre o site em nova aba -->
+          <!-- Clientes reais primeiro; conceitos e estudos são identificados como tal -->
           <a class="card card--live" href="https://inovaflooring.com" target="_blank" rel="noopener noreferrer">
             <div class="card__visual card__visual--shot">
               <span class="card__bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">inovaflooring.com</span></span>
-              <img src="/work/inovaflooring.jpg" alt="" width="552" height="345" loading="lazy" />
-              <span class="card__num mono">01</span>
+              <img src="/work/inovaflooring.webp" alt="" width="1120" height="700" loading="lazy" />
             </div>
             <div class="card__body">
               <p class="card__type mono"><span class="live-dot" aria-hidden="true"></span><span data-i18n="work.p1.type"></span></p>
               <h3>InovaFlooring <span class="card__go" data-icon="arrow-up-right"></span></h3>
               <p class="card__desc" data-i18n="work.p1.desc"></p>
-              <p class="card__role mono" data-i18n="work.p1.role"></p>
             </div>
           </a>
           <a class="card card--live" href="https://anascarecleaning.com" target="_blank" rel="noopener noreferrer">
             <div class="card__visual card__visual--shot">
               <span class="card__bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">anascarecleaning.com</span></span>
-              <img src="/work/anascarecleaning.jpg" alt="" width="552" height="345" loading="lazy" />
-              <span class="card__num mono">02</span>
+              <img src="/work/anascarecleaning.webp" alt="" width="1120" height="700" loading="lazy" />
             </div>
             <div class="card__body">
               <p class="card__type mono"><span class="live-dot" aria-hidden="true"></span><span data-i18n="work.p2.type"></span></p>
               <h3>Ana's Care Cleaning <span class="card__go" data-icon="arrow-up-right"></span></h3>
               <p class="card__desc" data-i18n="work.p2.desc"></p>
-              <p class="card__role mono" data-i18n="work.p2.role"></p>
             </div>
           </a>
-          <article class="card">
-            <div class="card__visual" aria-hidden="true"><span class="card__num mono">03</span><code class="mono">// TODO: screenshots</code></div>
-            <div class="card__body">
-              <p class="card__type mono" data-i18n="work.p3.type"></p>
-              <h3 data-i18n="work.p3.name"></h3>
-              <p class="card__soon mono" data-i18n="work.soon"></p>
+          <a class="card card--live" href="https://legendary-nails.vercel.app" target="_blank" rel="noopener noreferrer">
+            <div class="card__visual card__visual--shot">
+              <span class="card__bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">legendary-nails.vercel.app</span></span>
+              <img src="/work/legendary-nails.webp" alt="" width="1120" height="700" loading="lazy" />
             </div>
-          </article>
-          <article class="card card--next">
-            <div class="card__visual" aria-hidden="true"><span class="card__num mono">04</span><code class="mono">npm run build<span class="caret">▍</span></code></div>
             <div class="card__body">
-              <p class="card__type mono" data-i18n="work.p4.type"></p>
-              <h3 data-i18n="work.p4.name"></h3>
-              <a class="card__cta mono" href="#services" data-i18n="work.p4.cta"></a>
+              <p class="card__type mono"><span data-i18n="work.p3.type"></span></p>
+              <h3>Legendary Nails <span class="card__go" data-icon="arrow-up-right"></span></h3>
+              <p class="card__desc" data-i18n="work.p3.desc"></p>
             </div>
-          </article>
+          </a>
+          <a class="card card--live" href="https://garmin-simulator.vercel.app" target="_blank" rel="noopener noreferrer">
+            <div class="card__visual card__visual--shot">
+              <span class="card__bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">garmin-simulator.vercel.app</span></span>
+              <img src="/work/fitness-app.webp" alt="" width="1120" height="700" loading="lazy" />
+            </div>
+            <div class="card__body">
+              <p class="card__type mono"><span data-i18n="work.p4.type"></span></p>
+              <h3><span data-i18n="work.p4.name"></span> <span class="card__go" data-icon="arrow-up-right"></span></h3>
+              <p class="card__desc" data-i18n="work.p4.desc"></p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Vídeos -->
+      <section class="section videos" id="videos">
+        <div class="videos__grid">
+          <video class="videos__player" controls playsinline preload="none" poster="/video/launch-checklist.webp" width="720" height="1280" data-i18n-label="videos.alt">
+            <source src="/video/launch-checklist.mp4" type="video/mp4" />
+          </video>
+          <div class="videos__text">
+            <p class="label mono" data-i18n="videos.label">AI videos</p>
+            <h2 class="section__title" data-i18n="videos.title"></h2>
+            <p class="videos__lead" data-i18n="videos.lead"></p>
+            <h3 data-i18n="videos.reel"></h3>
+            <p data-i18n="videos.reel.d"></p>
+            <a href="https://www.instagram.com/vini_develops/" class="button" target="_blank" rel="noopener noreferrer"><span data-icon="instagram"></span><span data-i18n="videos.cta"></span></a>
+            <h3 class="videos__more" data-i18n="videos.more"></h3>
+            <ul class="videos__list">
+            <li><a href="https://www.instagram.com/reel/DVolcqvEaIW/" target="_blank" rel="noopener noreferrer"><span data-i18n="videos.c1"></span><span data-icon="arrow-up-right"></span></a></li>
+            <li><a href="https://www.instagram.com/reel/DVM_9vVjIey/" target="_blank" rel="noopener noreferrer"><span data-i18n="videos.c2"></span><span data-icon="arrow-up-right"></span></a></li>
+            <li><a href="https://www.instagram.com/reel/DVC65Z1jDm1/" target="_blank" rel="noopener noreferrer"><span data-i18n="videos.c3"></span><span data-icon="arrow-up-right"></span></a></li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -247,16 +281,17 @@
             <label>
               <span data-i18n="form.topic">What do you need?</span>
               <select name="topic" id="form-topic">
-                <option value="website" data-i18n="form.topic.website">Business website</option>
-                <option value="landing" data-i18n="form.topic.landing">Landing page</option>
-                <option value="updates" data-i18n="form.topic.updates">Updates to an existing site</option>
-                <option value="job" data-i18n="form.topic.job">Job or internship opportunity</option>
-                <option value="other" data-i18n="form.topic.other">Just saying hi / other</option>
+                <option value="job" data-i18n="form.topic.job"></option>
+                <option value="website" data-i18n="form.topic.website"></option>
+                <option value="landing" data-i18n="form.topic.landing"></option>
+                <option value="updates" data-i18n="form.topic.updates"></option>
+                <option value="video" data-i18n="form.topic.video"></option>
+                <option value="other" data-i18n="form.topic.other"></option>
               </select>
             </label>
             <label><span data-i18n="form.message">Message</span><textarea name="message" rows="5" required maxlength="5000"></textarea></label>
-            <!-- Armadilha para bots (Formspree ignora envios com este campo preenchido) -->
-            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <!-- Armadilha para robôs: o servidor recusa envios com este campo preenchido -->
+            <input type="text" name="contactRef" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button type="submit" class="form__send"><span class="form__send-text" data-i18n="form.send">Send message</span><span data-icon="send"></span></button>
             <p class="form__status mono" id="form-status" role="status" aria-live="polite"></p>
           </form>

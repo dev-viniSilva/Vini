@@ -19,7 +19,7 @@ html.is-loading .side-status {
   --line: #262422;
   --text: #e4ddd2;
   --muted: #9a948b;
-  --dim: #625d57;
+  --dim: #8a8379;
   --accent: #e8603c;
   --accent-strong: #ff8a5f;
   --display: 'Syne', 'Arial Black', sans-serif;
@@ -238,14 +238,65 @@ svg {
 }
 
 /* Celular estreito: só o seletor de idioma no topo; os links ficam no contato. */
-@media (max-width: 559px) {
+.menu-button {
+  display: none;
+}
+
+@media (max-width: 767px) {
   .nav {
+    position: absolute;
+    top: 72px;
+    right: var(--gutter);
     display: none;
+    min-width: 200px;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--bg-2);
+  }
+
+  .menu-open .nav {
+    display: flex;
+  }
+
+  .nav a {
+    padding: 14px 0;
+    font-size: 14px;
+    color: var(--text);
   }
 
   .lang {
     padding-left: 0;
     border-left: 0;
+  }
+
+  .lang button {
+    min-height: 44px;
+    padding: 4px 8px;
+  }
+
+  .topbar__right {
+    gap: 8px;
+  }
+
+  .menu-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 24px;
+  }
+
+  .menu-button [data-icon='x'],
+  .menu-open .menu-button [data-icon='menu'] {
+    display: none;
+  }
+
+  .menu-open .menu-button [data-icon='x'] {
+    display: block;
   }
 }
 
@@ -255,9 +306,7 @@ svg {
   }
 
   .nav {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
+    gap: 24px;
   }
 
   .side-social {
@@ -324,7 +373,7 @@ svg {
   display: grid;
   place-items: center;
   min-height: 100svh;
-  padding: 120px var(--gutter) 200px;
+  padding: 120px var(--gutter) 240px;
   overflow: hidden;
 }
 
@@ -366,7 +415,7 @@ svg {
 .hero__reveal {
   position: relative;
   z-index: 2;
-  margin-top: 18vh;
+  margin-top: 23vh;
 }
 
 .hero__title {
@@ -409,8 +458,21 @@ svg {
   color: var(--muted);
 }
 
-.hero__since {
+.hero__sub {
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.4;
   color: var(--text);
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__buttons .button {
+  font-size: 15px;
 }
 
 /* ---------- Seções ---------- */
@@ -852,6 +914,74 @@ svg {
 
 .card__cta:hover {
   text-decoration: underline;
+}
+
+/* Vídeos */
+.videos__grid {
+  display: grid;
+  gap: 48px;
+}
+
+.videos__player {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--bg-2);
+}
+
+.videos__text .section__title {
+  margin-bottom: 16px;
+}
+
+.videos__text p {
+  max-width: 48ch;
+  color: var(--muted);
+}
+
+.videos__text .label {
+  color: var(--accent);
+}
+
+.videos__text h3 {
+  margin: 36px 0 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.videos__text .button {
+  margin-top: 24px;
+}
+
+.videos__text .videos__more {
+  margin-top: 56px;
+}
+
+.videos__list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.25s;
+}
+
+.videos__list a:hover {
+  color: var(--accent-strong);
+}
+
+@media (min-width: 900px) {
+  .videos__grid {
+    grid-template-columns: 340px minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(48px, 7vw, 96px);
+  }
 }
 
 /* Serviços */
@@ -1318,6 +1448,16 @@ svg {
   }
 }
 
+.button--ghost {
+  border: 1px solid var(--dim);
+  background: rgba(13, 13, 13, 0.6);
+  color: var(--text);
+}
+
+.button--ghost:hover {
+  background: var(--bg-3);
+}
+
 /* WhatsApp */
 .services__buttons {
   display: flex;
@@ -1386,4 +1526,15 @@ svg {
 
 .contact__open .live-dot {
   margin-top: 0.55em;
+}
+
+/* Título do hero no celular: "ENGENHEIRO" é mais comprido que "ENGINEER" */
+@media (max-width: 767px) {
+  .hero__title {
+    font-size: 10vw;
+  }
+
+  :lang(pt-BR) .hero__title {
+    font-size: 7.8vw;
+  }
 }

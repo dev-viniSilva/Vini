@@ -82,6 +82,7 @@ function buildScroll(): gsap.Context {
       ['.do', 'about'],
       ['.journey', 'about'],
       ['#work', 'work'],
+      ['#videos', 'videos'],
       ['#services', 'services'],
       ['#motto', 'services'],
       ['#contact', 'contact'],
@@ -124,7 +125,7 @@ function buildMotion(): void {
       },
     )
 
-    gsap.utils.toArray<HTMLElement>('.do__item, .journey__row, .card, .section__title, .contact__title, .services__title, .service, .step, .services__cta').forEach((el) => {
+    gsap.utils.toArray<HTMLElement>('.do__item, .journey__row, .card, .section__title, .contact__title, .services__title, .service, .step, .services__cta, .videos__player').forEach((el) => {
       gsap.from(el, {
         y: 40,
         opacity: 0,
@@ -184,6 +185,25 @@ document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
   })
 })
 
+// ---------- Menu do celular ----------
+const menuButton = document.getElementById('menu-button')
+
+function toggleMenu(open: boolean): void {
+  menuButton?.setAttribute('aria-expanded', String(open))
+  document.documentElement.classList.toggle('menu-open', open)
+}
+
+menuButton?.addEventListener('click', () => toggleMenu(menuButton.getAttribute('aria-expanded') !== 'true'))
+document.getElementById('nav')?.addEventListener('click', () => toggleMenu(false))
+document.addEventListener('pointerdown', (e) => {
+  if (!(e.target as Element).closest('.topbar')) toggleMenu(false)
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || menuButton?.getAttribute('aria-expanded') !== 'true') return
+  toggleMenu(false)
+  menuButton.focus()
+})
+
 // ---------- Cursor (bolinha laranja que segue o mouse) ----------
 const cursor = document.getElementById('cursor') as HTMLElement
 const pointer = { x: -100, y: -100 }
@@ -229,9 +249,7 @@ document.querySelectorAll<HTMLAnchorElement>('[data-service]').forEach((a) => {
   })
 })
 
-// ---------- Formulário (Formspree) ----------
-const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined
-
+// ---------- Formulário (api/contact.ts envia pelo Resend) ----------
 const form = document.getElementById('contact-form') as HTMLFormElement | null
 const statusEl = document.getElementById('form-status')
 
@@ -239,11 +257,6 @@ form?.addEventListener('submit', async (e) => {
   e.preventDefault()
   if (!statusEl) return
   if (!form.reportValidity()) return
-  if (!FORMSPREE_ID) {
-    statusEl.textContent = t(lang, 'form.off')
-    statusEl.dataset.state = 'error'
-    return
-  }
 
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')
   const label = form.querySelector<HTMLElement>('.form__send-text')
@@ -253,15 +266,20 @@ form?.addEventListener('submit', async (e) => {
   delete statusEl.dataset.state
 
   try {
-    const res = await fetch(`https://formspree.io/f/${encodeURIComponent(FORMSPREE_ID)}`, {
+    const res = await fetch('/api/contact', {
       method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(15000),
     })
-    if (!res.ok) throw new Error(String(res.status))
-    form.reset()
-    statusEl.textContent = t(lang, 'form.ok')
-    statusEl.dataset.state = 'ok'
+    if (res.ok) {
+      form.reset()
+      statusEl.textContent = t(lang, 'form.ok')
+      statusEl.dataset.state = 'ok'
+    } else {
+      statusEl.textContent = t(lang, res.status === 429 ? 'form.limit' : res.status === 503 ? 'form.off' : 'form.error')
+      statusEl.dataset.state = 'error'
+    }
   } catch {
     statusEl.textContent = t(lang, 'form.error')
     statusEl.dataset.state = 'error'
