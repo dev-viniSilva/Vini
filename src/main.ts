@@ -76,15 +76,11 @@ function buildScroll(): gsap.Context {
     if (!reduceMotion) buildMotion()
 
     // Menu: destaca a seção atual (vale também com movimento reduzido).
-    // Criado depois do lema fixado, para as posições já contarem o espaço do "pin".
     const groups: [string, string][] = [
-      ['#about', 'about'],
-      ['.do', 'about'],
-      ['.journey', 'about'],
       ['#work', 'work'],
-      ['#videos', 'videos'],
       ['#services', 'services'],
-      ['#motto', 'services'],
+      ['#about', 'about'],
+      ['.journey', 'about'],
       ['#contact', 'contact'],
     ]
     groups.forEach(([selector, name]) => {
@@ -125,7 +121,7 @@ function buildMotion(): void {
       },
     )
 
-    gsap.utils.toArray<HTMLElement>('.do__item, .journey__row, .card, .section__title, .contact__title, .services__title, .service, .step, .services__cta, .videos__player').forEach((el) => {
+    gsap.utils.toArray<HTMLElement>('.journey__row, .card, .section__title, .contact__title, .services__title, .service, .step, .services__cta, .form').forEach((el) => {
       gsap.from(el, {
         y: 40,
         opacity: 0,
@@ -145,12 +141,6 @@ function buildMotion(): void {
         scrollTrigger: { trigger: '.journey__list', start: 'top 70%', end: 'bottom 60%', scrub: true },
       },
     )
-
-    // Lema: uma palavra por vez, com a seção presa na tela.
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: '.motto', start: 'top top', end: '+=120%', scrub: true, pin: true, anticipatePin: 1 },
-    })
-    tl.fromTo('.motto .reveal__front .motto__word', { opacity: 0.12 }, { opacity: 1, stagger: 0.5, duration: 0.5 })
 }
 
 function setActiveNav(name: string): void {
@@ -241,22 +231,53 @@ function playHeroIntro(): void {
     .from('.topbar, .side-social, .side-status', { opacity: 0, duration: 0.8 }, 0.8)
 }
 
-// ---------- "Pedir orçamento": já escolhe o serviço no formulário ----------
-const topicSelect = document.getElementById('form-topic') as HTMLSelectElement | null
+// ---------- Formulário (api/contact.ts envia pelo Resend) ----------
+const form = document.getElementById('contact-form') as HTMLFormElement
+const formDone = document.getElementById('form-done') as HTMLElement
+const statusEl = document.getElementById('form-status') as HTMLElement
+const required = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]'))
+
+// "Pedir orçamento" já marca o serviço escolhido.
 document.querySelectorAll<HTMLAnchorElement>('[data-service]').forEach((a) => {
   a.addEventListener('click', () => {
-    if (topicSelect && a.dataset.service) topicSelect.value = a.dataset.service
+    const choice = form.querySelector<HTMLInputElement>(`input[name="topic"][value="${a.dataset.service}"]`)
+    if (choice) choice.checked = true
   })
 })
 
-// ---------- Formulário (api/contact.ts envia pelo Resend) ----------
-const form = document.getElementById('contact-form') as HTMLFormElement | null
-const statusEl = document.getElementById('form-status')
+function checkField(field: HTMLInputElement | HTMLTextAreaElement): boolean {
+  const ok = field.value.trim() !== '' && field.validity.valid
+  field.setAttribute('aria-invalid', String(!ok))
+  const error = document.getElementById(`e-${field.name}`)
+  if (error) error.hidden = ok
+  return ok
+}
 
-form?.addEventListener('submit', async (e) => {
+// Só corrige enquanto digita depois que o erro já apareceu.
+required.forEach((field) => {
+  field.addEventListener('input', () => {
+    if (field.getAttribute('aria-invalid') === 'true') checkField(field)
+  })
+})
+
+function showDone(done: boolean): void {
+  form.hidden = done
+  formDone.hidden = !done
+  ScrollTrigger.refresh()
+}
+
+document.getElementById('form-again')?.addEventListener('click', () => {
+  showDone(false)
+  required[0].focus()
+})
+
+form.addEventListener('submit', async (e) => {
   e.preventDefault()
-  if (!statusEl) return
-  if (!form.reportValidity()) return
+  const invalid = required.filter((field) => !checkField(field))
+  if (invalid.length) {
+    invalid[0].focus()
+    return
+  }
 
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')
   const label = form.querySelector<HTMLElement>('.form__send-text')
@@ -274,8 +295,8 @@ form?.addEventListener('submit', async (e) => {
     })
     if (res.ok) {
       form.reset()
-      statusEl.textContent = t(lang, 'form.ok')
-      statusEl.dataset.state = 'ok'
+      showDone(true)
+      formDone.focus()
     } else {
       statusEl.textContent = t(lang, res.status === 429 ? 'form.limit' : res.status === 503 ? 'form.off' : 'form.error')
       statusEl.dataset.state = 'error'

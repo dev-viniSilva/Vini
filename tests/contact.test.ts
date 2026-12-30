@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { beforeEach, test } from 'node:test'
 import { POST } from '../api/contact.ts'
 
-const valid = { name: 'Maria', email: 'maria@example.com', topic: 'job', message: 'Hello\nVini', contactRef: '' }
+const valid = { name: 'Maria', email: 'maria@example.com', phone: '(732) 555-0100', topic: 'website', message: 'Hello\nVini', contactRef: '' }
 let ip = 0
 let sent: { headers: Record<string, string>; body: Record<string, unknown> }[] = []
 
@@ -41,6 +42,23 @@ test('envia uma mensagem válida como texto puro', async () => {
   assert.equal(sent[0].body.reply_to, 'maria@example.com')
   assert.equal(sent[0].body.html, undefined)
   assert.match(sent[0].body.text as string, /Hello\nVini/)
+  assert.match(sent[0].body.text as string, /Phone: \(732\) 555-0100/)
+})
+
+test('telefone é opcional e tem tamanho limitado', async () => {
+  assert.equal((await post({ ...valid, phone: '' })).status, 200)
+  assert.match(sent[0].body.text as string, /Phone: -/)
+  assert.equal((await post({ ...valid, phone: '1'.repeat(41) })).status, 400)
+  assert.equal((await post({ ...valid, phone: 5 })).status, 400)
+})
+
+test('aceita todos os assuntos do formulário', async () => {
+  const html = readFileSync('index.html', 'utf8')
+  const topics = [...html.matchAll(/name="topic" value="(\w+)"/g)].map((match) => match[1])
+  assert.equal(topics.length, 7)
+  for (const [i, topic] of topics.entries()) {
+    assert.equal((await post({ ...valid, topic }, { 'x-real-ip': `10.1.0.${i}` })).status, 200, topic)
+  }
 })
 
 test('recusa outra origem, outro tipo e robôs', async () => {
@@ -68,7 +86,7 @@ test('recusa corpo grande demais', async () => {
 
 test('quebras de linha no nome não forjam linhas do e-mail', async () => {
   await post({ ...valid, name: 'Maria\r\nBcc: x@y.com' })
-  assert.equal(sent[0].body.subject, 'Portfolio: Job or internship - Maria Bcc: x@y.com')
+  assert.equal(sent[0].body.subject, 'Website: Full website - Maria Bcc: x@y.com')
 })
 
 test('sem chave configurada responde 503 e não envia', async () => {

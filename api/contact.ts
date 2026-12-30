@@ -5,15 +5,16 @@ const RESEND_URL = 'https://api.resend.com/emails'
 const MAX_BODY_BYTES = 16 * 1024
 
 const topics = {
-  job: 'Job or internship',
-  website: 'Business website',
-  landing: 'Landing page',
-  updates: 'Updates to an existing site',
-  video: 'AI video',
-  other: 'Other',
+  website: 'Full website',
+  landing: 'One-page site',
+  updates: 'Changes to a site',
+  video: 'Short videos',
+  ads: 'Online ads',
+  job: 'Job offer',
+  other: 'Something else',
 } as const
 
-type Contact = { name: string; email: string; topic: keyof typeof topics; message: string }
+type Contact = { name: string; email: string; phone: string; topic: keyof typeof topics; message: string }
 
 const emailPattern = /^[^\s@<>(),;:"[\]\\]+@[^\s@<>(),;:"[\]\\]+\.[^\s@<>(),;:"[\]\\]+$/
 
@@ -78,13 +79,16 @@ function singleLine(value: unknown, max: number): string | null {
 function parseContact(data: Record<string, unknown>): Contact | null {
   const name = singleLine(data.name, 100)
   const email = singleLine(data.email, 200)
+  // Telefone é opcional: vazio passa. Só limita o tamanho, para aceitar formatos como "ext. 5".
+  const phone = data.phone === undefined || data.phone === '' ? '' : singleLine(data.phone, 40)
   const topic = data.topic
   if (!name || !email || !emailPattern.test(email)) return null
+  if (phone === null) return null
   if (typeof topic !== 'string' || !Object.hasOwn(topics, topic)) return null
   if (typeof data.message !== 'string') return null
   const message = data.message.replace(/[^\P{C}\n\t]/gu, '').trim()
   if (!message || message.length > 5000) return null
-  return { name, email, topic: topic as Contact['topic'], message }
+  return { name, email, phone, topic: topic as Contact['topic'], message }
 }
 
 // ---------- Envio ----------
@@ -94,8 +98,8 @@ async function sendEmail(contact: Contact, apiKey: string, to: string, from: str
     from,
     to: [to],
     reply_to: contact.email,
-    subject: `Portfolio: ${topics[contact.topic]} - ${contact.name}`,
-    text: `New message from the portfolio\n\nName: ${contact.name}\nEmail: ${contact.email}\nTopic: ${topics[contact.topic]}\n\nMessage:\n${contact.message}\n`,
+    subject: `Website: ${topics[contact.topic]} - ${contact.name}`,
+    text: `New message from your website\n\nName: ${contact.name}\nEmail: ${contact.email}\nPhone: ${contact.phone || '-'}\nNeeds: ${topics[contact.topic]}\n\nMessage:\n${contact.message}\n`,
   })
 
   // O mesmo pedido enviado duas vezes tem a mesma chave, então o Resend entrega uma vez só.
