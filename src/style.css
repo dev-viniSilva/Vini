@@ -194,8 +194,7 @@ svg {
   gap: 16px;
 }
 
-.nav a,
-.lang button {
+.nav a {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -205,9 +204,7 @@ svg {
 }
 
 .nav a:hover,
-.nav a.is-active,
-.lang button:hover,
-.lang button[aria-pressed='true'] {
+.nav a.is-active {
   color: var(--text);
 }
 
@@ -225,15 +222,46 @@ svg {
 .lang {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding-left: 20px;
-  border-left: 1px solid var(--line);
-  color: var(--dim);
-  font-size: 12px;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
 }
 
 .lang button {
-  padding: 4px 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px 0 7px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lang__flag {
+  overflow: hidden;
+  border-radius: 50%;
+  font-size: 20px;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.lang button:hover,
+.lang button[aria-pressed='true'] {
+  color: var(--text);
+}
+
+.lang button[aria-pressed='true'] {
+  background: #35312d;
+}
+
+.lang button:hover .lang__flag,
+.lang button[aria-pressed='true'] .lang__flag {
+  opacity: 1;
 }
 
 .side-social,
@@ -271,14 +299,8 @@ svg {
     color: var(--text);
   }
 
-  .lang {
-    padding-left: 0;
-    border-left: 0;
-  }
-
   .lang button {
-    min-height: 44px;
-    padding: 4px 8px;
+    min-height: 40px;
   }
 
   .topbar__right {
