@@ -2,6 +2,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { icons } from './icons'
+import { buildShowcase, enablePointerEffects, prepareShowcase } from './showcase'
 import { applyLang, initialLang, t, type Lang } from './i18n'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -77,6 +78,7 @@ function buildScroll(): gsap.Context {
 
     // Menu: destaca a seção atual (vale também com movimento reduzido).
     const groups: [string, string][] = [
+      ['#showcase', 'work'],
       ['#work', 'work'],
       ['#services', 'services'],
       ['#about', 'about'],
@@ -109,6 +111,16 @@ function buildMotion(): void {
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
     })
 
+    // O texto do hero sobe mais devagar que a página.
+    gsap.to('.hero__reveal, .hero__meta', {
+      y: 90,
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: '25% top', end: 'bottom 15%', scrub: true },
+    })
+
+    buildShowcase()
+
     // "Sobre mim": cada palavra acende conforme a rolagem.
     gsap.fromTo(
       '.about .word',
@@ -121,7 +133,33 @@ function buildMotion(): void {
       },
     )
 
-    gsap.utils.toArray<HTMLElement>('.journey__row, .card, .section__title, .contact__title, .services__title, .service, .step, .services__cta, .form').forEach((el) => {
+    // Títulos: sobem por trás de uma linha.
+    gsap.utils.toArray<HTMLElement>('.section__title, .contact__title, .services__title').forEach((el) => {
+      gsap.from(el, {
+        y: 70,
+        clipPath: 'inset(0% 0% 100% 0%)',
+        duration: 1.1,
+        ease: 'expo.out',
+        clearProps: 'clipPath',
+        scrollTrigger: { trigger: el, start: 'top 92%' },
+      })
+    })
+
+    // Cartões dos projetos: levantam em 3D acompanhando a rolagem.
+    gsap.utils.toArray<HTMLElement>('.card').forEach((el) => {
+      gsap.from(el, {
+        y: 110,
+        rotationX: -24,
+        scale: 0.9,
+        opacity: 0,
+        transformPerspective: 1200,
+        transformOrigin: '50% 100%',
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 58%', scrub: 0.6 },
+      })
+    })
+
+    gsap.utils.toArray<HTMLElement>('.journey__row, .service, .step, .services__cta, .form').forEach((el) => {
       gsap.from(el, {
         y: 40,
         opacity: 0,
@@ -315,3 +353,5 @@ fillIcons()
 buildStack()
 setLang(lang)
 playHeroIntro()
+prepareShowcase()
+if (finePointer && !reduceMotion) enablePointerEffects()

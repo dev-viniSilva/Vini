@@ -734,6 +734,265 @@ svg {
   }
 }
 
+/* ---------- Celular 3D ---------- */
+.showcase {
+  position: relative;
+  height: 420vh;
+}
+
+.showcase__pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+  padding-left: var(--rail);
+  overflow: hidden;
+}
+
+/* O brilho se dissolve no fundo em cima e embaixo, sem corte. */
+.showcase__pin::before,
+.showcase__pin::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 16%;
+  background: linear-gradient(to bottom, var(--bg), transparent);
+  pointer-events: none;
+}
+
+.showcase__pin::after {
+  inset: auto 0 0;
+  background: linear-gradient(to top, var(--bg), transparent);
+}
+
+.showcase__caps {
+  position: relative;
+  z-index: 3;
+  height: 340px;
+}
+
+.cap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.cap__site {
+  font-size: 14px;
+  color: var(--accent-strong);
+}
+
+.cap h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3.7vw, 3.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.cap > p:last-child {
+  max-width: 34ch;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  color: var(--muted);
+}
+
+/* Tudo na cena é medido em em: o tamanho da letra aqui é a escala do conjunto. */
+.showcase__stage {
+  position: relative;
+  height: 100%;
+  font-size: min(1.24svh, 0.95vw);
+  perspective: 110em;
+}
+
+.glow,
+.showcase__ring,
+.scene > * {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.glow {
+  width: 104em;
+  height: 104em;
+  margin: -52em 0 0 -52em;
+  background: radial-gradient(closest-side, rgba(var(--glow), 0.95), rgba(var(--glow), 0.62) 28%, rgba(var(--glow), 0.24) 55%, transparent);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.glow--red { --glow: 240, 30, 44; }
+.glow--blue { --glow: 73, 180, 238; }
+.glow--orange { --glow: 232, 96, 60; }
+
+.showcase__ring {
+  width: 62em;
+  height: 62em;
+  margin: -31em 0 0 -31em;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  box-shadow: 0 0 5em rgba(255, 255, 255, 0.12), inset 0 0 5em rgba(255, 255, 255, 0.12);
+  will-change: transform, opacity;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.shot {
+  width: 58em;
+  height: auto;
+  margin: -18em 0 0 -29em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.4em;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.phone {
+  width: 31em;
+  height: 64em;
+  margin: -32em 0 0 -15.5em;
+  padding: 0.9em;
+  border-radius: 5em;
+  background: linear-gradient(135deg, #6b6762, #1c1b1a 22%, #0a0a0a 70%, #57534e);
+  box-shadow: inset 0 0 0 0.16em rgba(255, 255, 255, 0.28), 0 4em 7em rgba(0, 0, 0, 0.6);
+  will-change: transform;
+}
+
+.phone__screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 4.2em;
+  background: #000;
+}
+
+.phone__screen img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.phone__screen img:first-child {
+  opacity: 1;
+}
+
+.phone__shine {
+  position: absolute;
+  inset: -20% -80%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.24) 50%, transparent 58%);
+}
+
+.ping {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  width: 34em;
+  margin: -5em 0 0 -17em;
+  padding: 1.6em 1.8em;
+  border-radius: 2.2em;
+  background: #f4f0e8;
+  color: #151413;
+  box-shadow: 0 3em 6em rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ping__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 0.7em;
+  background: var(--accent);
+  font-size: 2em;
+}
+
+.ping__icon[data-icon='whatsapp'] {
+  background: #25d366;
+}
+
+.ping p {
+  font-size: 1.55em;
+  line-height: 1.3;
+}
+
+.ping strong {
+  display: block;
+}
+
+@media (max-width: 899px) {
+  .showcase__pin {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    padding: 88px 0 0;
+  }
+
+  .showcase__caps {
+    height: 176px;
+    margin: 0 var(--gutter);
+  }
+
+  .cap {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .cap h2 {
+    font-size: clamp(1.6rem, 7.4vw, 3rem);
+  }
+
+  .showcase__stage {
+    font-size: min(calc((100svh - 264px) / 70), 2.1vw);
+  }
+}
+
+/* Sem movimento: os textos em lista e um celular parado. */
+@media (prefers-reduced-motion: reduce) {
+  .showcase {
+    height: auto;
+  }
+
+  .showcase__pin {
+    position: relative;
+    height: auto;
+    padding-block: 96px;
+  }
+
+  .showcase__caps {
+    display: grid;
+    gap: 40px;
+    height: auto;
+  }
+
+  .cap {
+    position: static;
+  }
+
+  .showcase__stage {
+    height: 78em;
+  }
+
+  .glow--red {
+    opacity: 1;
+  }
+}
+
 /* Projetos */
 .work__grid {
   display: grid;
@@ -753,12 +1012,11 @@ svg {
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--bg-2);
-  transition: border-color 0.3s, transform 0.4s;
+  transition: border-color 0.3s;
 }
 
 .card:hover {
   border-color: var(--accent);
-  transform: translateY(-6px);
 }
 
 .card__visual {
@@ -970,12 +1228,41 @@ svg {
   border: 1px solid var(--line);
   border-radius: 18px;
   background: var(--bg-2);
-  transition: border-color 0.3s, transform 0.4s;
+  transition: border-color 0.3s;
 }
 
 .service:hover {
   border-color: var(--accent);
-  transform: translateY(-4px);
+}
+
+/* Luz que segue o mouse dentro dos cartões (src/showcase.ts) */
+.card,
+.service,
+.form {
+  position: relative;
+}
+
+.spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 138, 95, 0.2), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.has-spot {
+  overflow: hidden;
+}
+
+.has-spot:hover > .spot {
+  opacity: 1;
 }
 
 .service--featured {
