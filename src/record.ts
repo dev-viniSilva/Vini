@@ -12,20 +12,23 @@ function points(): [number, number][] {
   const cards = Array.from(document.querySelectorAll('.card'))
   const lastCard = cards[cards.length - 1].getBoundingClientRect().bottom + window.scrollY - h * 0.85
   const services = document.querySelector('.services__grid')!.getBoundingClientRect()
-  return [
+  const path: [number, number][] = [
     [0, 0],
     [1.8, 0],
     [4, show],
     [9, show + (end - show) * 0.42],
     [13, show + (end - show) * 0.72],
     [16.5, end],
-    [18, end + h * 0.06],
-    [20, top('.work') + 40],
-    [24, lastCard],
-    [26, top('.services') + 40],
-    [30, Math.max(top('.services') + 60, services.bottom + window.scrollY - h * 0.85)],
-    [32, Math.max(top('.services') + 60, services.bottom + window.scrollY - h * 0.85)],
   ]
+  // Depois do celular: velocidade calma e igual em qualquer tela, para dar tempo de ler.
+  const speed = h * 0.12
+  const last = Math.max(top('.services') + 60, services.bottom + window.scrollY - h * 0.85)
+  for (const y of [top('.work') - 40, lastCard, top('.services') - 40, last]) {
+    const [time, from] = path[path.length - 1]
+    if (y > from) path.push([time + (y - from) / speed, y])
+  }
+  path.push([path[path.length - 1][0] + 2, last])
+  return path
 }
 
 /** Curva suave que passa por todos os pontos sem voltar para trás. */

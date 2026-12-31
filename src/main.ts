@@ -65,7 +65,7 @@ function splitWords(): void {
 // ---------- Rolagem suave ----------
 let lenis: Lenis | null = null
 if (!reduceMotion) {
-  lenis = new Lenis({ anchors: true, lerp: 0.1 })
+  lenis = new Lenis({ anchors: true, lerp: 0.1, wheelMultiplier: 0.75 })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((time) => lenis?.raf(time * 1000))
   gsap.ticker.lagSmoothing(0)
