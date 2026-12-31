@@ -1117,6 +1117,19 @@ svg {
   background: var(--line);
 }
 
+/* Botões da janela, como no Mac */
+.card__bar i:nth-child(1) {
+  background: #ff5f57;
+}
+
+.card__bar i:nth-child(2) {
+  background: #febc2e;
+}
+
+.card__bar i:nth-child(3) {
+  background: #28c840;
+}
+
 .card__bar span {
   margin-left: 10px;
   font-size: 11px;

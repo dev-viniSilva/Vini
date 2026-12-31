@@ -145,17 +145,18 @@ function buildMotion(): void {
       })
     })
 
-    // Cartões dos projetos: levantam em 3D acompanhando a rolagem.
-    gsap.utils.toArray<HTMLElement>('.card').forEach((el) => {
+    // Cartões dos projetos: cada um desliza uma vez, no seu tempo, sem depender da velocidade da rolagem.
+    gsap.utils.toArray<HTMLElement>('.card').forEach((el, i) => {
+      const secondColumn = window.innerWidth >= 900 && i % 2 === 1
       gsap.from(el, {
-        y: 110,
-        rotationX: -24,
-        scale: 0.9,
+        y: 70,
+        scale: 0.97,
         opacity: 0,
-        transformPerspective: 1200,
-        transformOrigin: '50% 100%',
-        ease: 'power2.out',
-        scrollTrigger: { trigger: el, start: 'top 100%', end: 'top 58%', scrub: 0.6 },
+        duration: 1.4,
+        delay: secondColumn ? 0.14 : 0,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
       })
     })
 
@@ -355,3 +356,8 @@ setLang(lang)
 playHeroIntro()
 prepareShowcase()
 if (finePointer && !reduceMotion) enablePointerEffects()
+
+// Modo de gravação: só existe no localhost, em /?record.
+if (import.meta.env.DEV && new URLSearchParams(location.search).has('record')) {
+  import('./record').then(({ setupRecording }) => setupRecording(lenis))
+}
